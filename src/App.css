@@ -872,3 +872,164 @@ body{
   .tile--w3 { grid-column: span 4; }  /* stack wider tiles smartly on mobile */
   .tile--h3 { grid-row: span 2; }     /* avoid comically tall tiles on phones */
 }
+
+.marquee {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: flex;
+  animation: scroll 40s linear infinite;
+}
+
+.marquee-item {
+  flex: 0 0 auto;
+  margin-right: 20px;
+}
+
+.tile__img {
+  width: 300px;     /* Fixed width for consistency */
+  height: 200px;    /* Fixed height for uniformity */
+  border-radius: 12px;
+  object-fit: cover; /* Crops to fit while preserving aspect ratio */
+}
+
+/* Infinite Scrolling Animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------------------- */
+/* 📱 Mobile Optimization */
+/* ---------------------- */
+
+@media (max-width: 1024px) {
+  /* Container */
+  .container {
+    padding: 0 1rem;
+  }
+
+  /* Hero Section */
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+
+  .btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  /* Collage Grid (tablet) */
+  .collage-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hero */
+  .hero {
+    padding: 4rem 1rem 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Buttons stack */
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Collage Grid (mobile) */
+  .collage-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+
+  .tile {
+    aspect-ratio: 1 / 1; /* keeps square tiles */
+  }
+
+  /* Section headings */
+  .section-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Hero Text */
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 0.85rem;
+  }
+
+  /* Collage Grid (very small screens) */
+  .collage-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .tile {
+    aspect-ratio: 16 / 9; /* rectangular on very small screens */
+  }
+}
+/* Highlights Section */
+.highlights-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;      /* manual scrolling */
+  scroll-behavior: smooth;
+  padding: 20px 0;
+}
+
+.highlights-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.highlights-scroll::-webkit-scrollbar-thumb {
+  background: rgba(21, 212, 255, 0.5);
+  border-radius: 10px;
+}
+.highlights-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.highlight-item {
+  flex: 0 0 auto; /* Prevent shrinking */
+}
+
+.highlight-item img {
+  width: 220px;     /* ✅ Equal width */
+  height: 150px;    /* ✅ Equal height */
+  object-fit: cover; /* keeps images cropped nicely */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.highlight-item img:hover {
+  transform: scale(1.05);
+}

@@ -242,6 +242,17 @@ function HomePage() {
               Hands-On • Industry Mentors • Certifications • Career Pathways •{" "}
             </span>
           </div>
+          <div className="marquee__track">
+            <span>
+              Hands-On • Industry Mentors • Certifications • Career Pathways •{" "}
+            </span>
+            <span>
+              Hands-On • Industry Mentors • Certifications • Career Pathways •{" "}
+            </span>
+            <span>
+              Hands-On • Industry Mentors • Certifications • Career Pathways •{" "}
+            </span>
+          </div>
         </div>
       </section>
 
@@ -515,59 +526,54 @@ function HomePage() {
         </div>
       </section>
 
-      {/* HIGHLIGHTS / COLLAGE (Elon Musk Style) */}
       <section id="highlights" className="section">
-        <div className="container">
-          <h2 className="section__title">Highlights & Achievements</h2>
+  <div className="container">
+    <h2 className="section__title">Achievements</h2>
 
-          <div className="collage-frame">
-            <div className="collage-grid">
-              <figure className="tile tile--w3 tile--h2">
-                <img
-                  src={require("./assets/image1.jpeg")}
-                  alt="Highlight 1"
-                  className="tile__img"
-                />
-              </figure>
-              <figure className="tile tile--w2 tile--h2">
-                <img
-                  src={require("./assets/image2.jpeg")}
-                  alt="Highlight 2"
-                  className="tile__img"
-                />
-              </figure>
-              <figure className="tile tile--w2 tile--h1">
-                <img
-                  src={require("./assets/image3.jpeg")}
-                  alt="Highlight 3"
-                  className="tile__img"
-                />
-              </figure>
-              <figure className="tile tile--w3 tile--h3">
-                <img
-                  src={require("./assets/image4.jpeg")}
-                  alt="Highlight 4"
-                  className="tile__img"
-                />
-              </figure>
-              <figure className="tile tile--w2 tile--h1">
-                <img
-                  src={require("./assets/image5.jpeg")}
-                  alt="Highlight 5"
-                  className="tile__img"
-                />
-              </figure>
-              <figure className="tile tile--w2 tile--h2">
-                <img
-                  src={require("./assets/image6.jpeg")}
-                  alt="Highlight 6"
-                  className="tile__img"
-                />
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="marquee">
+      <div className="marquee-content">
+        {[1, 2, 3, 4, 5, 6].map((num) => (
+          <figure key={`first-${num}`} className="marquee-item">
+            <img
+              src={require(`./assets/image${num}.jpeg`)}
+              alt={`Highlight ${num}`}
+              className="tile__img"
+            />
+          </figure>
+        ))}
+        {/* Duplicate for seamless loop */}
+        {[1, 2, 3, 4, 5, 6].map((num) => (
+          <figure key={`second-${num}`} className="marquee-item">
+            <img
+              src={require(`./assets/image${num}.jpeg`)}
+              alt={`Highlight ${num}`}
+              className="tile__img"
+            />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* HIGHLIGHTS */}
+<section id="highlights" className="section">
+  <div className="container">
+    <h2 className="section__title">Highlights</h2>
+
+    <div className="highlights-scroll">
+      {[1, 2, 3, 4, 5, 6].map((num) => (
+        <figure key={num} className="highlight-item">
+          <img
+            src={require(`./assets/img${num}.jpeg`)} 
+            alt={`Highlight ${num}`}
+          />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
 
       {/* FAQ */}
       <section id="faq" className="section">
